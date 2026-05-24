@@ -14,9 +14,19 @@ const Experience: React.FC = () => {
       type: "Full-Time",
       logo: LiseInfotechLogo,
       achievements: [
-        "Developing and maintaining automated test scripts for web applications using Selenium WebDriver (Java) and TestNG, with exposure to modern tools like Playwright/Cypress for JavaScript-based testing. Implementing reusable test components, executing regression and smoke test suites, and collaborating with development teams to identify, log, and track defects. Actively improving test reliability and coverage while working with dynamic web elements and real-world testing scenarios."
+        "Developed and maintained UI automation test scripts using Playwright with TypeScript for enterprise web applications ",
+        "Performed functional and end-to-end UI testing across PREP (Pre-Production) and INTE (Integration) environments ",
+        "Automated validation of user-facing workflows including forms, UI components, navigation flows, and core application functionalities ",
+        "Executed regression testing to validate feature enhancements, UI updates, and release stability during Agile sprint cycles ",
+        "Maintained and updated Page Object Model (POM) based test scripts according to ongoing application changes ",
+        "Investigated UI issues, locator failures, and automation maintenance challenges during test execution ",
+        "Collaborated with SDETs, developers, Scrum Masters, and cross-functional stakeholders for issue tracking and test validation ",
+        "Worked with Git and Bitbucket for version control, test updates, and pull request workflows ",
+        "Participated in sprint meetings, Jira task tracking, and project communication using Slack and Microsoft Teams ",
+        "Reduced repetitive manual UI validation efforts through automation of recurring test scenarios",
+        "Contributed to automation efforts for client-facing web platforms associated with international enterprise projects"
       ],
-      technologies: ["Java", "JavaScript", "Selenium WebDriver", "TestNG", "XPath/CSS Selectors", "Playwright", "Cypress"],
+      technologies: ["Java", "TypeScript", "Playwright", "Selenium WebDriver", "TestNG", "XPath/CSS Selectors", "TestRail", "Jira", "Optimizely"],
       current: true
     },
     {
@@ -27,9 +37,13 @@ const Experience: React.FC = () => {
       type: "Internship",
       logo: "https://static.vecteezy.com/system/resources/previews/020/336/451/non_2x/infosys-logo-infosys-icon-free-free-vector.jpg",
       achievements: [
-        "Developed a Smart City grievance management system using Java, Spring, and RESTful APIs. Implemented JWT authentication and role-based authorization using Spring Security. Designed and managed MySQL database schemas with JPA/Hibernate for efficient data persistence. Integrated backend services with a React (Vite) frontend and performed API testing using Postman."
+        "Developed backend modules for a civic issue management system using Java and MySQL",
+        "Designed and implemented REST APIs for complaint submission, tracking, and status updates",
+        "Structured database schema for efficient storage and retrieval of complaint data",
+        "Participated in Agile development cycles including sprint planning and code reviews",
+        "Debugged and optimized backend logic to improve system performance and reliability"
       ],
-      technologies: ["Java EE", "Spring Framework", "Tailwind CSS", "MySQL"],
+      technologies: ["Java EE", "Spring Framework", "Tailwind CSS", "MySQL", "GitHub"],
       current: false
     },
     {
@@ -46,7 +60,7 @@ const Experience: React.FC = () => {
         "Contributed to optimizing UI/UX workflows, improving UX & consistency across devices",
         "Developed cross-platorm applicaxtion for both Desktop & Mobile using Flutter"
       ],
-      technologies: ["FlutterFlow","Firebase","Canva"],
+      technologies: ["FlutterFlow", "Firebase", "Canva"],
       current: false
     },
   ];
@@ -93,11 +107,10 @@ const Experience: React.FC = () => {
                       </div>
                     </div>
                     <div className="flex items-center space-x-4">
-                      <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                        experience.type === 'Internship' 
+                      <span className={`px-3 py-1 rounded-full text-sm font-medium ${experience.type === 'Internship'
                           ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300'
                           : 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300'
-                      }`}>
+                        }`}>
                         {experience.type}
                       </span>
                       {experience.current && (
