@@ -30,7 +30,7 @@ const Footer: React.FC = () => {
   ];
 
   const resources = [
-    { label: 'Request Resume', href: 'mailto:jaspalsinghrajput128@gmail.com?subject=Resume%20Request%20-%20Jaspal%20Singh%20Rajput' },
+    { label: 'Download Resume', href: '/resume.pdf', download: 'Jaspal_Singh_Rajput_Resume.pdf' },
     { label: 'Tools & Stack', href: '#tools' },
     { label: 'Featured Projects', href: '#projects' },
     { label: 'Certifications', href: '#achievements' }
@@ -126,6 +126,7 @@ const Footer: React.FC = () => {
                 <li key={index}>
                   <a
                     href={resource.href}
+                    download={resource.download}
                     className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center space-x-2 group"
                   >
                     <span className="w-1 h-1 bg-purple-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>

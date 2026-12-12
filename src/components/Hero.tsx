@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { SiLeetcode, SiX } from "react-icons/si";
 
 import profilePic from "../media/profilePic.png";
@@ -7,10 +7,6 @@ import profilePic from "../media/profilePic.png";
 const Hero: React.FC = () => {
   const scrollToAbout = () => {
     document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const scrollToContact = () => {
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -54,13 +50,14 @@ const Hero: React.FC = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mb-8 justify-center lg:justify-start">
-              <button
-                onClick={scrollToContact}
+              <a
+                href="/resume.pdf"
+                download="Jaspal_Singh_Rajput_Resume.pdf"
                 className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transform transition-all duration-200 hover:scale-105 shadow-lg flex items-center justify-center"
               >
-                <Mail className="w-5 h-5 inline mr-2" />
-                Get In Touch
-              </button>
+                <Download className="w-5 h-5 inline mr-2" />
+                Download Resume
+              </a>
               <button
                 onClick={scrollToAbout}
                 className="px-8 py-4 border-2 border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 rounded-lg font-semibold hover:bg-blue-600 hover:text-white dark:hover:bg-blue-400 dark:hover:text-gray-900 transition-all duration-200"

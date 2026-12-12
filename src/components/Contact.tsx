@@ -43,8 +43,8 @@ const Contact: React.FC = () => {
     {
       icon: <Phone className="w-6 h-6" />,
       label: "Phone",
-      value: "+91 7987495417",
-      href: "tel:+917987495417"
+      value: "+91 XXXXXXXXX0",
+      href: undefined
     },
     {
       icon: <MapPin className="w-6 h-6" />,
@@ -285,16 +285,17 @@ const Contact: React.FC = () => {
           </h3>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:+917987495417"
+              href="mailto:jaspalsinghrajput128@gmail.com"
               className="px-8 py-3 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-all duration-200"
             >
-              📞 Call +91 7987495417
+              ✉️ Email Directly
             </a>
             <a
-              href="mailto:jaspalsinghrajput128@gmail.com?subject=Resume%20Request%20-%20Jaspal%20Singh%20Rajput"
+              href="/resume.pdf"
+              download="Jaspal_Singh_Rajput_Resume.pdf"
               className="px-8 py-3 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-lg font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-all duration-200"
             >
-              📄 Request Resume
+              📄 Download Resume
             </a>
             <a
               href="https://www.linkedin.com/in/jaspal-singh-rajput-a63321214"
