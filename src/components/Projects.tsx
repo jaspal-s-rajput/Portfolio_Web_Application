@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Github, Star, Eye, BugPlayIcon, Smartphone } from 'lucide-react';
+import { ExternalLink, Github, BugPlayIcon, Smartphone, Globe } from 'lucide-react';
 import HindNational from "../media/hnbProject.png";
 import RgpvSports from "../media/RgpvSports.png";
 import YaarsSociety from "../media/yaarsPrjct.png";
@@ -18,7 +18,6 @@ interface ProjectItem {
   featured: boolean;
   liveUrl: string;
   githubUrl: string;
-  stats: { stars: number; views: number };
 }
 
 const Projects: React.FC = () => {
@@ -31,8 +30,7 @@ const Projects: React.FC = () => {
       category: "QA Automation",
       featured: true,
       liveUrl: "#",
-      githubUrl: "#",
-      stats: { stars: 38, views: 620 }
+      githubUrl: "#"
     },
     {
       title: "Cross-Platform Mobile Application Automation",
@@ -42,8 +40,7 @@ const Projects: React.FC = () => {
       category: "QA Automation",
       featured: true,
       liveUrl: "#",
-      githubUrl: "#",
-      stats: { stars: 34, views: 540 }
+      githubUrl: "#"
     },
     {
       title: "CivicPulse - Smart City Grievance System",
@@ -53,19 +50,17 @@ const Projects: React.FC = () => {
       category: "Full Stack",
       featured: true,
       liveUrl: "https://jaspal-s-rajput.github.io/CivicPulse_Public_Grievence_System/",
-      githubUrl: "https://github.com/jaspal-s-rajput/CivicPulse_Public_Grievence_System",
-      stats: { stars: 45, views: 1200 }
+      githubUrl: "https://github.com/jaspal-s-rajput/CivicPulse_Public_Grievence_System"
     },
     {
       title: "SHRIUM - Automotive E-Com. Platform",
-      description: "Full-stack e-commerce application with user authentication, product management, shopping cart, and payment integration using Stripe API.",
+      description: "Cross-platform automotive e-commerce platform with responsive UI components, user-focused product workflows, and backend API integration for dynamic data rendering.",
       image: Shrium,
-      technologies: ["FlutterFlow", "Firebase", "Canva"],
+      technologies: ["FlutterFlow", "Firebase", "REST APIs", "Canva"],
       category: "Cross Platform",
       featured: true,
       liveUrl: "https://byshrium.com/",
-      githubUrl: "#",
-      stats: { stars: 45, views: 1200 }
+      githubUrl: "#"
     },
     {
       title: "RGPV - SportsConnect",
@@ -75,8 +70,7 @@ const Projects: React.FC = () => {
       category: "Full Stack",
       featured: true,
       liveUrl: "#",
-      githubUrl: "#",
-      stats: { stars: 52, views: 1850 }
+      githubUrl: "#"
     },
     {
       title: "YAARS SOCIETY : NGO Blood Bank Management",
@@ -86,8 +80,7 @@ const Projects: React.FC = () => {
       category: "Full Stack",
       featured: true,
       liveUrl: "#",
-      githubUrl: "#",
-      stats: { stars: 63, views: 1200 }
+      githubUrl: "#"
     },
     {
       title: "LeetInsight – LeetCode Profile Analyzer",
@@ -97,30 +90,27 @@ const Projects: React.FC = () => {
       category: "Web App",
       featured: true,
       liveUrl: "#",
-      githubUrl: "https://github.com/jaspal-s-rajput/LeetInsight_LeetCode_Profile_Analyzer?tab=readme-ov-file",
-      stats: { stars: 15, views: 150 }
+      githubUrl: "https://github.com/jaspal-s-rajput/LeetInsight_LeetCode_Profile_Analyzer?tab=readme-ov-file"
     },
     {
       title: "Hind National E-Banking",
-      description: "Built responsive e-banking application, enabling users to manage accounts, transactions, & support requests. Integrated user authentication, dynamic forms, & RBI guideline modules to ensure secure & regulation-compliant banking operations.",
+      description: "Built responsive e-banking application, enabling users to manage accounts, transactions, & support requests. Integrated user authentication, dynamic forms, & RBI guideline modules.",
       image: HindNational,
-      technologies: ["React.js", "CSS3", "Bootstrap", "Node.js", "MongoDB"],
+      technologies: ["React.js", "CSS3", "Node.js", "REST APIs"],
       category: "Web App",
       featured: false,
       liveUrl: "#",
-      githubUrl: "#",
-      stats: { stars: 42, views: 650 }
+      githubUrl: "#"
     },
     {
       title: "CapyArena : Wildlife Reserve App",
       description: "Developed static website to promote wildlife conservation through curated blogs, educational articles, and awareness campaigns. Designed clean, responsive layouts to ensure accessibility & readability across all devices.",
-      image: "https://images.pexels.com/photos/1118873/pexels-photo-1118873.jpeg?auto=compress&cs=tinysrgb&w=600",
-      technologies: ["HTML5 / CSS3", "Bootstrap", "Java", "MySQL"],
+      fallbackIcon: <Globe className="w-16 h-16 text-white/90" />,
+      technologies: ["HTML5", "CSS3", "Responsive Design"],
       category: "Web App",
       featured: false,
       liveUrl: "#",
-      githubUrl: "#",
-      stats: { stars: 23, views: 460 }
+      githubUrl: "#"
     },
     {
       title: "Personal Portfolio Application",
@@ -130,8 +120,7 @@ const Projects: React.FC = () => {
       category: "Web App",
       featured: false,
       liveUrl: "#",
-      githubUrl: "https://github.com/jaspal-s-rajput/Portfolio_Web_Application",
-      stats: { stars: 51, views: 960 }
+      githubUrl: "https://github.com/jaspal-s-rajput/Portfolio_Web_Application"
     }
   ];
 
@@ -212,7 +201,7 @@ const Projects: React.FC = () => {
                     </p>
 
                     {/* Technologies */}
-                    <div className="flex flex-wrap gap-2 mb-4">
+                    <div className="flex flex-wrap gap-2 mb-6 mt-auto">
                       {project.technologies.map((tech, techIndex) => (
                         <span
                           key={techIndex}
@@ -221,20 +210,6 @@ const Projects: React.FC = () => {
                           {tech}
                         </span>
                       ))}
-                    </div>
-
-                    {/* Stats */}
-                    <div className="flex items-center justify-between mb-4 mt-auto">
-                      <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
-                        <div className="flex items-center space-x-1">
-                          <Star className="w-4 h-4" />
-                          <span>{project.stats.stars}</span>
-                        </div>
-                        <div className="flex items-center space-x-1">
-                          <Eye className="w-4 h-4" />
-                          <span>{project.stats.views}</span>
-                        </div>
-                      </div>
                     </div>
 
                     {/* Action Buttons */}

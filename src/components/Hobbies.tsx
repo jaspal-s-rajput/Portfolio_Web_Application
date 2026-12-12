@@ -7,35 +7,32 @@ const Hobbies: React.FC = () => {
   const hobbies = [
     {
       icon: <Code className="w-8 h-8" />,
-      title: "Solving Problems on LeetCode Programming",
-      description: "Solving problem in LeetCode. Love solving algorithmic challenges and improving problem-solving skills.",
-      image: "https://images.pexels.com/photos/4164418/pexels-photo-4164418.jpeg?auto=compress&cs=tinysrgb&w=400",
+      title: "Problem Solving on LeetCode",
+      description: "Solving algorithmic challenges on LeetCode to sharpen data structures, problem-solving, and debugging skills.",
       color: "from-blue-500 to-cyan-500",
-      stats: "50+ problems solved"
+      stats: "DSA & Algorithms"
     },
     {
       icon: <Crown className="w-8 h-8" />,
       title: "Chess",
-      description: "Passionate chess player with a strong competitive background. Participated in multiple regional and national-level tournaments.",
-      image: "https://wallpapers.com/images/featured/chess-background-na0c3ufv4kcfdcmk.jpg",
+      description: "Passionate chess player with a strong competitive background, having participated in regional and national-level tournaments.",
       color: "from-purple-500 to-pink-500",
-      stats: "500+ competitive matches"
+      stats: "Competitive Chess"
     },
     {
       icon: <Palette className="w-8 h-8" />,
-      title: "Sketching Nature's & Cultural Portraits",
-      description: "Drawing portraits inspired by nature and diverse cultures. Focused on capturing the essence of tradition, landscapes, and heritage through detailed, expressive artwork.",
+      title: "Sketching Nature & Cultural Portraits",
+      description: "Drawing portraits inspired by nature and diverse cultures. Focused on capturing the essence of tradition, landscapes, and heritage through detailed artwork.",
       image: Art,
       color: "from-orange-500 to-red-500",
-      stats: "50+ Sketches created"
+      stats: "Nature & Cultural Art"
     },
     {
       icon: <BookOpen className="w-8 h-8" />,
       title: "Book Reading",
       description: "Reading personal development and productivity books such as Atomic Habits and The Power of Now to gain insights on mindset, discipline, & continuous growth.",
-      image: "https://img.drz.lazcdn.com/static/np/p/4b5697a527a477f6de475c1c9c28cd3a.png_720x720q80.png",
       color: "from-green-500 to-teal-500",
-      stats: "10+ Books"
+      stats: "Personal Growth"
     },
     {
       icon: <TrophyIcon className="w-8 h-8" />,
@@ -43,21 +40,20 @@ const Hobbies: React.FC = () => {
       description: "Engaged in competitive sports including volleyball, kabaddi, badminton, and handball. Passionate about teamwork, strategy, and building resilience.",
       image: Sports,
       color: "from-indigo-500 to-purple-500",
-      stats: "Love to play Outdoor Games"
+      stats: "Outdoor Team Sports"
     },
     {
       icon: <MountainIcon className="w-8 h-8" />,
       title: "Travel & Adventure",
-      description: "Exploring new cultures and places, always seeking adventure and new experiences. Love trekking, hiking, and discovering hidden gems around the world.",
-      image: "https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=400",
+      description: "Exploring new cultures and places while seeking adventure and new experiences through trekking, hiking, and discovering scenic trails.",
       color: "from-yellow-500 to-orange-500",
-      stats: "12 cities visited"
+      stats: "Trekking & Exploration"
     }
   ];
 
   const personalInterests = [
-    { icon: <Crown className="w-5 h-5" />, name: "Chess Enthusiast", description: "Wizard of 4-In-Mate" },
-    { icon: <Mountain className="w-5 h-5" />, name: "Hiking", description: "Weekend warrior" },
+    { icon: <Crown className="w-5 h-5" />, name: "Chess Enthusiast", description: "Strategy & Tactics" },
+    { icon: <Mountain className="w-5 h-5" />, name: "Hiking", description: "Weekend trails" },
     { icon: <BookOpen className="w-5 h-5" />, name: "Reading", description: "Self Growth & Tech books" },
     { icon: <TrophyIcon className="w-5 h-5" />, name: "Outdoor Games", description: "Passionate about Sports" }
   ];
@@ -81,11 +77,15 @@ const Hobbies: React.FC = () => {
               <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2">
                 {/* Hobby Image */}
                 <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={hobby.image}
-                    alt={hobby.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
+                  {hobby.image ? (
+                    <img
+                      src={hobby.image}
+                      alt={hobby.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className={`w-full h-full bg-gradient-to-br ${hobby.color} opacity-90 group-hover:scale-105 transition-transform duration-500`} />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   <div className="absolute bottom-4 left-4 text-white">
                     <div className={`inline-flex p-3 rounded-xl bg-gradient-to-r ${hobby.color} text-white mb-2`}>
@@ -148,7 +148,7 @@ const Hobbies: React.FC = () => {
                   { year: "2021", milestone: "Began Programming in Java" },
                   { year: "2022", milestone: "Learnt more about Java EE Technologies" },
                   { year: "2023", milestone: "Started Projects on Java based Web Application" },
-                  { year: "2024", milestone: "Worked on Minor and Major Projects for fulfillment of B.Tech." },
+                  { year: "2024", milestone: "Built academic full-stack projects during B.Tech. in Computer Science & Engineering" },
                   { year: "2025", milestone: "Frontend Developer Intern at Byshrium Enterprise Pvt. Ltd. building e-commerce UI in FlutterFlow" },
                   { year: "2025-26", milestone: "Java Developer Intern at Infosys Springboard building civic issue REST APIs" },
                   { year: "2026", milestone: "Joined Lise Infotech Pvt. Ltd. as QA Automation Engineer (Playwright, TypeScript & Appium)" },
@@ -174,15 +174,15 @@ const Hobbies: React.FC = () => {
           <div className="grid md:grid-cols-3 gap-6">
             <div>
               <div className="text-3xl mb-2">🎵</div>
-              <p>Enjoy (Continental/Cultural/Spiritual) Songs and Music</p>
+              <p>Enjoy classical, cultural, and acoustic music</p>
             </div>
             <div>
               <div className="text-3xl mb-2">📸</div>
-              <p>Captured sunrise from 5 different mountain peaks</p>
+              <p>Love trekking and capturing mountain sunrises</p>
             </div>
             <div>
               <div className="text-3xl mb-2">🤾🏻‍♂️</div>
-              <p>Always ready for outdoor games [24/7]</p>
+              <p>Always ready for outdoor team sports</p>
             </div>
           </div>
         </div>

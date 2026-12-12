@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Calendar, ExternalLink } from 'lucide-react';
+import { MapPin, Calendar } from 'lucide-react';
 import Byshrium from "../media/byshLogo.png";
 import LiseInfotechLogo from "../media/liseInfotech.png";
 
@@ -31,7 +31,8 @@ const Experience: React.FC = () => {
       location: "Bengaluru, Karnataka, India",
       duration: "Nov 2025 - Jan 2026",
       type: "Internship",
-      logo: "https://static.vecteezy.com/system/resources/previews/020/336/451/non_2x/infosys-logo-infosys-icon-free-free-vector.jpg",
+      logo: undefined,
+      monogram: "IS",
       achievements: [
         "Developed backend modules for a civic issue management system using Java and MySQL",
         "Designed and implemented REST APIs for complaint submission, tracking, and status updates",
@@ -79,11 +80,17 @@ const Experience: React.FC = () => {
               <div key={index} className="relative flex items-start mb-12 last:mb-0">
                 {/* Timeline Dot */}
                 <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center relative z-10">
-                  <img
-                    src={experience.logo}
-                    alt={experience.company}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
+                  {experience.logo ? (
+                    <img
+                      src={experience.logo}
+                      alt={experience.company}
+                      className="w-12 h-12 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="w-12 h-12 rounded-full bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center justify-center">
+                      {'monogram' in experience ? experience.monogram : experience.company.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
                 </div>
 
                 {/* Content Card */}
@@ -93,9 +100,8 @@ const Experience: React.FC = () => {
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                         {experience.title}
                       </h3>
-                      <div className="flex items-center space-x-2 text-blue-600 dark:text-blue-400 font-semibold mb-2">
+                      <div className="text-blue-600 dark:text-blue-400 font-semibold mb-2">
                         <span>{experience.company}</span>
-                        <ExternalLink className="w-4 h-4" />
                       </div>
                     </div>
                     <div className="flex items-center space-x-4">

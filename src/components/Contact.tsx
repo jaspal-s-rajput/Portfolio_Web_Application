@@ -168,11 +168,11 @@ const Contact: React.FC = () => {
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span className="font-semibold text-green-700 dark:text-green-400">
-                  Open to QA Automation & SDET opportunities
+                  QA Automation Engineer @ Lise Infotech Pvt. Ltd.
                 </span>
               </div>
               <p className="text-green-600 dark:text-green-300 text-sm mt-2">
-                Currently working as a QA Automation Engineer and open to collaborating on impactful quality engineering initiatives
+                Open to connecting on Playwright, Appium, AI-assisted QA, and quality engineering collaborations
               </p>
             </div>
           </div>

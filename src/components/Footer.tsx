@@ -1,22 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowUp, Heart, Github, Linkedin, Mail, Code } from 'lucide-react';
 import { SiLeetcode, SiX } from "react-icons/si";
 
 const Footer: React.FC = () => {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    window.location.href = `mailto:jaspalsinghrajput128@gmail.com?subject=${encodeURIComponent('Portfolio Updates Subscription')}&body=${encodeURIComponent(`Please keep me updated at: ${newsletterEmail}`)}`;
-    setSubscribed(true);
-    setNewsletterEmail('');
-    setTimeout(() => setSubscribed(false), 3000);
   };
 
   const currentYear = new Date().getFullYear();
@@ -24,8 +12,11 @@ const Footer: React.FC = () => {
   const quickLinks = [
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
+    { label: 'Tools', href: '#tools' },
     { label: 'Projects', href: '#projects' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Achievements', href: '#achievements' },
+    { label: 'Hobbies', href: '#hobbies' },
     { label: 'Contact', href: '#contact' }
   ];
 
@@ -138,29 +129,28 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Newsletter Signup */}
+        {/* Quick Connect Callout */}
         <div className="mt-12 pt-8 border-t border-gray-800">
-          <div className="max-w-md mx-auto text-center">
-            <h3 className="text-lg font-semibold mb-4">Stay Updated</h3>
+          <div className="max-w-xl mx-auto text-center">
+            <h3 className="text-lg font-semibold mb-3">Let's Connect</h3>
             <p className="text-gray-300 mb-6">
-              Get notified about new projects and automation articles
+              Interested in QA automation frameworks, Playwright/Appium engineering, or collaborating on a project?
             </p>
-            <form onSubmit={handleSubscribe} className="flex">
-              <input
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-r-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold"
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="#contact"
+                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold"
               >
-                {subscribed ? 'Sent!' : 'Subscribe'}
-              </button>
-            </form>
+                Send a Message
+              </a>
+              <a
+                href="/resume.pdf"
+                download="Jaspal_Singh_Rajput_Resume.pdf"
+                className="px-6 py-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg transition-all duration-200 font-semibold"
+              >
+                Download Resume
+              </a>
+            </div>
           </div>
         </div>
       </div>

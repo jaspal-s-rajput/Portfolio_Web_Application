@@ -11,11 +11,11 @@ const Achievements: React.FC = () => {
   const achievements = [
     {
       icon: <Trophy className="w-8 h-8" />,
-      title: "Summer Internship 2025",
-      subtitle: "FlutterFlow Development",
-      description: "Worked with team of 6 developers to create Automotive Spare & Decore Ecom Platform, at Start-Up and collaborated on cross-platform development.",
-      date: "May 2025",
-      category: "Summer-Intern",
+      title: "Frontend Developer Internship",
+      subtitle: "Byshrium Enterprise Pvt. Ltd.",
+      description: "Developed responsive UI components using FlutterFlow for an automotive e-commerce platform and integrated frontend components with backend APIs for dynamic data rendering.",
+      date: "Feb – May 2025",
+      category: "Internship",
       color: "from-yellow-500 to-orange-500",
       image: SumIntern
     },
@@ -61,7 +61,7 @@ const Achievements: React.FC = () => {
     },
     {
       icon: <Award className="w-8 h-8" />,
-      title: "SVVV University Handball Team Captain",
+      title: "SVVV Handball Team Captain",
       subtitle: "From 2022 to 2024",
       description: "Led university handball team in various inter-college & regional tournaments. Responsible for team coordination, strategy, & fostering strong team spirit and discipline.",
       date: "Aug 2022",
@@ -72,10 +72,10 @@ const Achievements: React.FC = () => {
   ];
 
   const certifications = [
-    { name: "Software Engineering and Agile Development", issuer: "Infosys", date: "2025", logo: Coffee },
-    { name: "Java Foundation Certification", issuer: "Infosys", date: "2025", logo: Coffee },
-    { name: "NPTEL: Data Structures and Algorithms using Java", issuer: "IIT Kharagpur", date: "2023", logo: Coffee },
-    { name: "Industrial Training", issuer: "Ardent Computech", date: "2024", logo: Coffee },
+    { name: "Software Engineering and Agile Development", issuer: "Infosys", logo: Coffee },
+    { name: "Java Foundation Certification", issuer: "Infosys", logo: Coffee },
+    { name: "NPTEL: Data Structures and Algorithms using Java", issuer: "IIT Kharagpur", logo: Coffee },
+    { name: "Industrial Training", issuer: "Ardent Computech", logo: Coffee },
   ];
 
   return (
@@ -148,11 +148,8 @@ const Achievements: React.FC = () => {
                 <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
                   {cert.name}
                 </h4>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">
+                <p className="text-sm text-gray-600 dark:text-gray-300">
                   {cert.issuer}
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  {cert.date}
                 </p>
               </div>
             ))}
@@ -164,12 +161,12 @@ const Achievements: React.FC = () => {
           <h3 className="text-2xl font-bold text-center mb-8">Achievement Highlights</h3>
           <div className="grid md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold mb-2">15+</div>
-              <div className="text-blue-100">Awards & Recognition</div>
+              <div className="text-4xl font-bold mb-2">6+</div>
+              <div className="text-blue-100">Key Milestones</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">4+</div>
-              <div className="text-blue-100">Professional Certifications</div>
+              <div className="text-4xl font-bold mb-2">5</div>
+              <div className="text-blue-100">Certifications & Training</div>
             </div>
             <div>
               <div className="text-4xl font-bold mb-2">3</div>

@@ -44,7 +44,7 @@ const About: React.FC = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Heart className="w-5 h-5 text-blue-600" />
-                <span className="text-gray-700 dark:text-gray-300">Open to QA / SDET opportunities</span>
+                <span className="text-gray-700 dark:text-gray-300">QA Automation & Quality Engineering</span>
               </div>
             </div>
           </div>
@@ -67,7 +67,7 @@ const About: React.FC = () => {
                 </div>
                 <div>
                   <h5 className="font-semibold text-gray-900 dark:text-white">Secondary School Certificate</h5>
-                  <p className="text-gray-600 dark:text-gray-300">Science Stream (PCM)</p>
+                  <p className="text-gray-600 dark:text-gray-300">All Subjects (Class 10)</p>
                   <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">CBSE : Kendriya Vidyalaya Sangathan • 2019</p>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code, Database, Globe, Smartphone, Shield, Coffee, BugPlayIcon, Sparkles } from 'lucide-react';
+import { Code, Database, Globe, Smartphone, Shield, Coffee, BugPlayIcon, Sparkles, CheckCircle2 } from 'lucide-react';
 
 const Skills: React.FC = () => {
   const skillCategories = [
@@ -8,11 +8,11 @@ const Skills: React.FC = () => {
       title: "Automation & Testing",
       color: "from-indigo-500 to-indigo-600",
       skills: [
-        { name: "Playwright & Playwright Test", level: 88 },
-        { name: "Page Object Model (POM)", level: 88 },
-        { name: "Appium & Appium Inspector", level: 80 },
-        { name: "Selenium WebDriver", level: 75 },
-        { name: "Sauce Labs (Cross-Browser)", level: 80 },
+        "Playwright & Playwright Test",
+        "Page Object Model (POM)",
+        "Appium & Appium Inspector",
+        "Selenium WebDriver",
+        "Sauce Labs (Cross-Browser)",
       ]
     },
     {
@@ -20,10 +20,10 @@ const Skills: React.FC = () => {
       title: "AI-Assisted QA & Tooling",
       color: "from-violet-500 to-purple-600",
       skills: [
-        { name: "GitHub Copilot", level: 85 },
-        { name: "Sauce Labs Failure Analysis", level: 82 },
-        { name: "AI-Assisted Test & Boundary Design (Jira)", level: 84 },
-        { name: "Prompt Engineering for QA", level: 85 },
+        "GitHub Copilot",
+        "Sauce Labs Failure Analysis",
+        "AI-Assisted Test & Boundary Design (Jira)",
+        "Prompt Engineering for QA",
       ]
     },
     {
@@ -31,10 +31,10 @@ const Skills: React.FC = () => {
       title: "Programming & Backend",
       color: "from-blue-500 to-blue-600",
       skills: [
-        { name: "TypeScript", level: 82 },
-        { name: "Java", level: 88 },
-        { name: "JavaScript", level: 78 },
-        { name: "SQL", level: 75 },
+        "TypeScript",
+        "Java",
+        "JavaScript",
+        "SQL",
       ]
     },
     {
@@ -42,10 +42,10 @@ const Skills: React.FC = () => {
       title: "Java EE & Frameworks",
       color: "from-green-500 to-green-600",
       skills: [
-        { name: "Spring Framework / Spring Boot", level: 80 },
-        { name: "Hibernate", level: 75 },
-        { name: "Maven", level: 80 },
-        { name: "RESTful APIs", level: 80 },
+        "Spring Framework / Spring Boot",
+        "Hibernate",
+        "Maven",
+        "RESTful APIs",
       ]
     },
     {
@@ -53,10 +53,10 @@ const Skills: React.FC = () => {
       title: "Web & Cross-Platform",
       color: "from-purple-500 to-purple-600",
       skills: [
-        { name: "React.js", level: 80 },
-        { name: "HTML5 & CSS3", level: 85 },
-        { name: "Tailwind CSS", level: 78 },
-        { name: "FlutterFlow", level: 75 },
+        "React.js",
+        "HTML5 & CSS3",
+        "Tailwind CSS",
+        "FlutterFlow",
       ]
     },
     {
@@ -64,10 +64,10 @@ const Skills: React.FC = () => {
       title: "Databases & Build Tools",
       color: "from-teal-500 to-teal-600",
       skills: [
-        { name: "MySQL", level: 85 },
-        { name: "Node.js", level: 75 },
-        { name: "ESLint", level: 78 },
-        { name: "JMeter", level: 70 },
+        "MySQL",
+        "Node.js",
+        "ESLint",
+        "JMeter",
       ]
     },
     {
@@ -75,9 +75,9 @@ const Skills: React.FC = () => {
       title: "QA Process & Version Control",
       color: "from-orange-500 to-orange-600",
       skills: [
-        { name: "Git / GitHub / BitBucket", level: 82 },
-        { name: "Jira & Defect Lifecycle", level: 88 },
-        { name: "TestRail", level: 85 },
+        "Git / GitHub / BitBucket",
+        "Jira & Defect Lifecycle",
+        "TestRail",
       ]
     },
     {
@@ -85,9 +85,9 @@ const Skills: React.FC = () => {
       title: "Mobile & E2E Validation",
       color: "from-pink-500 to-pink-600",
       skills: [
-        { name: "Mobile UI Automation (Appium + Java)", level: 80 },
-        { name: "Functional, Regression & E2E Testing", level: 90 },
-        { name: "Sanity & Smoke Suites", level: 88 },
+        "Mobile UI Automation (Appium + Java)",
+        "Functional, Regression & E2E Testing",
+        "Sanity & Smoke Suites",
       ]
     },
   ];
@@ -104,7 +104,7 @@ const Skills: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {skillCategories.map((category, index) => (
             <div key={index} className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
               <div className={`inline-flex p-4 rounded-xl bg-gradient-to-r ${category.color} text-white mb-6`}>
@@ -115,26 +115,16 @@ const Skills: React.FC = () => {
                 {category.title}
               </h3>
 
-              <div className="space-y-4">
+              <ul className="space-y-3">
                 {category.skills.map((skill, skillIndex) => (
-                  <div key={skillIndex}>
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-gray-700 dark:text-gray-300 font-medium">
-                        {skill.name}
-                      </span>
-                      <span className="text-sm text-gray-500 dark:text-gray-400">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                      <div
-                        className={`h-2 rounded-full bg-gradient-to-r ${category.color} transition-all duration-1000 ease-out`}
-                        style={{ width: `${skill.level}%` }}
-                      ></div>
-                    </div>
-                  </div>
+                  <li key={skillIndex} className="flex items-start space-x-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-1 flex-shrink-0" />
+                    <span className="text-gray-700 dark:text-gray-300 font-medium text-sm">
+                      {skill}
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

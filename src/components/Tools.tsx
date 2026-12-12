@@ -80,58 +80,45 @@ const Tools: React.FC = () => {
           ))}
         </div>
 
-        {/* Software Proficiency */}
+        {/* Core QA & Engineering Focus */}
         <div className="mt-20">
           <h3 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
-            Software Proficiency
+            Core QA & Engineering Focus
           </h3>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { name: "Microsoft Office Suite", level: 85, color: "from-blue-500 to-blue-600" },
-              { name: "Windows OS", level: 70, color: "from-purple-500 to-purple-600" },
-              { name: "Linux/Unix Systems", level: 45, color: "from-teal-500 to-teal-600" },
-              { name: "Database Management", level: 75, color: "from-orange-500 to-orange-600" }
-            ].map((software, index) => (
-              <div key={index} className="text-center">
-                <div className="relative w-24 h-24 mx-auto mb-4">
-                  <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="40"
-                      stroke="currentColor"
-                      strokeWidth="8"
-                      fill="transparent"
-                      className="text-gray-200 dark:text-gray-700"
-                    />
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="40"
-                      stroke={`url(#gradient-${index})`}
-                      strokeWidth="8"
-                      fill="transparent"
-                      strokeDasharray={`${2.51 * software.level} 251`}
-                      strokeLinecap="round"
-                      className="transition-all duration-1000 ease-out"
-                    />
-                    <defs>
-                      <linearGradient id={`gradient-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#3B82F6" />
-                        <stop offset="100%" stopColor="#8B5CF6" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-lg font-bold text-gray-900 dark:text-white">
-                      {software.level}%
-                    </span>
-                  </div>
-                </div>
-                <h4 className="font-semibold text-gray-900 dark:text-white">
-                  {software.name}
+              {
+                title: "Web UI Automation",
+                subtitle: "Playwright • TypeScript • POM",
+                detail: "Reusable page objects, smoke & regression suites, and cross-browser runs on Sauce Labs."
+              },
+              {
+                title: "Mobile Automation",
+                subtitle: "Appium • Java • Inspector",
+                detail: "Modular mobile automation setup from scratch validating core flows across device configs."
+              },
+              {
+                title: "AI-Assisted QA",
+                subtitle: "Copilot • Log Analysis",
+                detail: "Accelerated test scripting, boundary data design in Jira, and faster failure triage."
+              },
+              {
+                title: "Agile Quality Process",
+                subtitle: "TestRail • Jira • SDLC/STLC",
+                detail: "Structured test management, defect lifecycle tracking, and release cycle validation."
+              }
+            ].map((focus, index) => (
+              <div key={index} className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 text-center shadow-sm hover:shadow-lg transition-all duration-300">
+                <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-1">
+                  {focus.title}
                 </h4>
+                <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-3">
+                  {focus.subtitle}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                  {focus.detail}
+                </p>
               </div>
             ))}
           </div>

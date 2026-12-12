@@ -8,7 +8,6 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Achievements from './components/Achievements';
 import Hobbies from './components/Hobbies';
-// import Collaborations from './components/Collaborations';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -26,7 +25,6 @@ function App() {
           <Experience />
           <Achievements />
           <Hobbies />
-          {/* <Collaborations /> */}
           <Contact />
         </main>
         <Footer />
