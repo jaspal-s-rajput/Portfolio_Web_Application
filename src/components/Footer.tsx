@@ -1,10 +1,22 @@
-import React from 'react';
-import { ArrowUp, Heart, Github, Linkedin, Mail, Code, SquareCode } from 'lucide-react';
-import { SiLeetcode, SiX} from "react-icons/si";
+import React, { useState } from 'react';
+import { ArrowUp, Heart, Github, Linkedin, Mail, Code } from 'lucide-react';
+import { SiLeetcode, SiX } from "react-icons/si";
 
 const Footer: React.FC = () => {
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    window.location.href = `mailto:jaspalsinghrajput128@gmail.com?subject=${encodeURIComponent('Portfolio Updates Subscription')}&body=${encodeURIComponent(`Please keep me updated at: ${newsletterEmail}`)}`;
+    setSubscribed(true);
+    setNewsletterEmail('');
+    setTimeout(() => setSubscribed(false), 3000);
   };
 
   const currentYear = new Date().getFullYear();
@@ -18,9 +30,9 @@ const Footer: React.FC = () => {
   ];
 
   const resources = [
-    { label: 'Resume', href: '/resume.pdf' },
-    { label: 'Blog', href: '#' },
-    { label: 'Portfolio', href: '#' },
+    { label: 'Request Resume', href: 'mailto:jaspalsinghrajput128@gmail.com?subject=Resume%20Request%20-%20Jaspal%20Singh%20Rajput' },
+    { label: 'Tools & Stack', href: '#tools' },
+    { label: 'Featured Projects', href: '#projects' },
     { label: 'Certifications', href: '#achievements' }
   ];
 
@@ -38,12 +50,14 @@ const Footer: React.FC = () => {
               <span className="text-2xl font-bold">Jaspal Singh Rajput</span>
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed max-w-md">
-              B.Tech Computer Science Engineering student passionate about creating innovative 
-              solutions through code. Always learning, always building, always growing.
+              QA Automation Engineer specializing in Playwright, TypeScript, and Appium. 
+              B.Tech Computer Science & Engineering graduate passionate about building reliable test automation and scalable software.
             </p>
             <div className="flex space-x-4">
               <a
                 href="https://leetcode.com/u/jaspalsrajput/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 hover:bg-orange-400 rounded-lg flex items-center justify-center transition-colors duration-200"
                 aria-label="LeetCode"
               >
@@ -51,13 +65,17 @@ const Footer: React.FC = () => {
               </a>
               <a
                 href="https://github.com/jaspal-s-rajput"
-                className="w-10 h-10 bg-gray-800 hover:bg-slate-900 rounded-lg flex items-center justify-center transition-colors duration-200"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-gray-800 hover:bg-slate-700 rounded-lg flex items-center justify-center transition-colors duration-200"
                 aria-label="GitHub"
               >
                 <Github className="w-5 h-5" />
               </a>
               <a
-                href="http://www.linkedin.com/in/jaspal-singh-rajput-a63321214"
+                href="https://www.linkedin.com/in/jaspal-singh-rajput-a63321214"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition-colors duration-200"
                 aria-label="LinkedIn"
               >
@@ -65,13 +83,15 @@ const Footer: React.FC = () => {
               </a>
               <a
                 href="https://x.com/jaspal_s_rajput"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 hover:bg-slate-600 rounded-lg flex items-center justify-center transition-colors duration-200"
-                aria-label="LinkedIn"
+                aria-label="X"
               >
                 <SiX className="w-5 h-5" />
               </a>
               <a
-                href="mailto:rajputjaspalsingh12@gmail.com"
+                href="mailto:jaspalsinghrajput128@gmail.com"
                 className="w-10 h-10 bg-gray-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition-colors duration-200"
                 aria-label="Email"
               >
@@ -122,18 +142,24 @@ const Footer: React.FC = () => {
           <div className="max-w-md mx-auto text-center">
             <h3 className="text-lg font-semibold mb-4">Stay Updated</h3>
             <p className="text-gray-300 mb-6">
-              Get notified about new projects and blog posts
+              Get notified about new projects and automation articles
             </p>
-            <div className="flex">
+            <form onSubmit={handleSubscribe} className="flex">
               <input
                 type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Enter your email"
                 className="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
               />
-              <button className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-r-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold">
-                Subscribe
+              <button
+                type="submit"
+                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-r-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold"
+              >
+                {subscribed ? 'Sent!' : 'Subscribe'}
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </div>
@@ -153,11 +179,11 @@ const Footer: React.FC = () => {
             </div>
             
             <div className="flex items-center space-x-6 text-sm text-gray-400">
-              <a href="#" className="hover:text-white transition-colors duration-200">
-                Privacy Policy
+              <a href="#about" className="hover:text-white transition-colors duration-200">
+                About
               </a>
-              <a href="#" className="hover:text-white transition-colors duration-200">
-                Terms of Service
+              <a href="#contact" className="hover:text-white transition-colors duration-200">
+                Contact
               </a>
             </div>
           </div>

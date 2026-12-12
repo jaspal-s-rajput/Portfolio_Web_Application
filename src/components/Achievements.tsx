@@ -1,10 +1,11 @@
 import React from 'react';
-import { Trophy, Award, Star, Users, Target, Coffee, CrownIcon } from 'lucide-react';
+import { Trophy, Award, Star, Target, Coffee, CrownIcon, Code } from 'lucide-react';
 import SportsID from "../media/spId.png";
 import SumIntern from "../media/summerIntern.png";
 import StateHandball from "../media/stateHand.png";
 import AgileCert from "../media/HpAgileCert.png";
 import ArdentCert from "../media/ArdentCert.png";
+import CivicPulse from "../media/CivicPulseBanner.png";
 
 const Achievements: React.FC = () => {
   const achievements = [
@@ -49,14 +50,14 @@ const Achievements: React.FC = () => {
       image: AgileCert
     },
     {
-      icon: <Users className="w-8 h-8" />,
-      title: "Open Source Contributor",
-      subtitle: "Spring",
-      description: "Contributed to multiple open-source projects with 50+ merged pull requests and code preserved in Spring and still ongoing.",
-      date: "Ongoing",
-      category: "Open Source",
+      icon: <Code className="w-8 h-8" />,
+      title: "Java Backend Internship",
+      subtitle: "Infosys Springboard",
+      description: "Developed Java and MySQL backend modules and REST APIs for a civic issue management system during Agile sprint cycles.",
+      date: "Jan 2026",
+      category: "Internship",
       color: "from-purple-500 to-pink-500",
-      image: "https://download.logo.wine/logo/Spring_Framework/Spring_Framework-Logo.wine.png"
+      image: CivicPulse
     },
     {
       icon: <Award className="w-8 h-8" />,
@@ -71,10 +72,10 @@ const Achievements: React.FC = () => {
   ];
 
   const certifications = [
+    { name: "Software Engineering and Agile Development", issuer: "Infosys", date: "2025", logo: Coffee },
     { name: "Java Foundation Certification", issuer: "Infosys", date: "2025", logo: Coffee },
-    { name: "MERN Industrial Training", issuer: "Ardent Computech", date: "2024", logo: Coffee },
-    { name: "Data Structure Using Java", issuer: "NPTEL", date: "2023", logo: Coffee },
-    { name: "Front-End Developer", issuer: "Meta", date: "2023", logo: Coffee },
+    { name: "NPTEL: Data Structures and Algorithms using Java", issuer: "IIT Kharagpur", date: "2023", logo: Coffee },
+    { name: "Industrial Training", issuer: "Ardent Computech", date: "2024", logo: Coffee },
   ];
 
   return (
@@ -167,15 +168,15 @@ const Achievements: React.FC = () => {
               <div className="text-blue-100">Awards & Recognition</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">8+</div>
+              <div className="text-4xl font-bold mb-2">4+</div>
               <div className="text-blue-100">Professional Certifications</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">N/A</div>
-              <div className="text-blue-100">Open Source Contributions</div>
+              <div className="text-4xl font-bold mb-2">3</div>
+              <div className="text-blue-100">Industry Roles</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">8.7</div>
+              <div className="text-4xl font-bold mb-2">7.15</div>
               <div className="text-blue-100">Graduation CGPA</div>
             </div>
           </div>
@@ -186,10 +187,13 @@ const Achievements: React.FC = () => {
           <p className="text-gray-600 dark:text-gray-300 mb-6">
             Want to learn more about my achievements?
           </p>
-          <a href='http://www.linkedin.com/in/jaspal-singh-rajput-a63321214'>
-            <button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transform transition-all duration-200 hover:scale-105 shadow-lg">
-              View Complete Portfolio
-            </button>
+          <a
+            href="https://www.linkedin.com/in/jaspal-singh-rajput-a63321214"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transform transition-all duration-200 hover:scale-105 shadow-lg"
+          >
+            View Complete Profile on LinkedIn
           </a>
         </div>
       </div>

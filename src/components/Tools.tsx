@@ -1,13 +1,31 @@
 import React from 'react';
-import { Monitor, BugPlayIcon, Cloud, GitBranch, Terminal, User2 } from 'lucide-react';
+import { Monitor, BugPlayIcon, Sparkles, GitBranch, Terminal, User2 } from 'lucide-react';
 
 const Tools: React.FC = () => {
   const toolCategories = [
     {
+      icon: <BugPlayIcon className="w-6 h-6" />,
+      title: "Automation & Testing",
+      color: "bg-gradient-to-r from-green-500 to-green-600",
+      tools: ["Playwright", "Appium", "Appium Inspector", "Selenium WebDriver", "Sauce Labs", "JMeter", "TestRail", "DevTools"]
+    },
+    {
+      icon: <Sparkles className="w-6 h-6" />,
+      title: "AI-Assisted QA Tooling",
+      color: "bg-gradient-to-r from-violet-500 to-purple-600",
+      tools: ["GitHub Copilot", "Sauce Labs Failure Analysis", "AI Test Case Design (Jira)", "Prompt Engineering for QA"]
+    },
+    {
       icon: <Monitor className="w-6 h-6" />,
       title: "Development IDEs",
       color: "bg-gradient-to-r from-blue-500 to-blue-600",
-      tools: ["Eclipse IDE","MySQL Workbench", "IntelliJ IDEA", "FlutterFlow", "VS Code"]
+      tools: ["VS Code", "IntelliJ IDEA", "Eclipse IDE", "MySQL Workbench", "FlutterFlow"]
+    },
+    {
+      icon: <Terminal className="w-6 h-6" />,
+      title: "Build & Runtime Tools",
+      color: "bg-gradient-to-r from-orange-500 to-orange-600",
+      tools: ["Node.js", "ESLint", "Maven", "Postman", "Webpack", "Babel"]
     },
     {
       icon: <GitBranch className="w-6 h-6" />,
@@ -16,28 +34,10 @@ const Tools: React.FC = () => {
       tools: ["Git", "GitHub", "BitBucket"]
     },
     {
-      icon: <BugPlayIcon className="w-6 h-6" />,
-      title: "Testing & Debug",
-      color: "bg-gradient-to-r from-green-500 to-green-600",
-      tools: ["DevTools", "PlayWright", "TestRail", "Postman", "Allure Report", "TestNG"]
-    },
-    {
-      icon: <Terminal className="w-6 h-6" />,
-      title: "Development Tools",
-      color: "bg-gradient-to-r from-orange-500 to-orange-600",
-      tools: ["Webpack", "Babel", "Maven"]
-    },
-    {
       icon: <User2 className="w-6 h-6" />,
-      title: "Collaboration Tools",
+      title: "Collaboration & Tracking",
       color: "bg-gradient-to-r from-pink-500 to-pink-600",
-      tools: ["Jira", "Slack", "TestRail"]
-    },
-    {
-      icon: <Cloud className="w-6 h-6" />,
-      title: "Cloud Platforms",
-      color: "bg-gradient-to-r from-teal-500 to-teal-600",
-      tools: ["AWS"]
+      tools: ["Jira", "TestRail", "Slack", "Microsoft Teams"]
     }
   ];
 
@@ -109,7 +109,7 @@ const Tools: React.FC = () => {
                       cx="50"
                       cy="50"
                       r="40"
-                      stroke="url(#gradient)"
+                      stroke={`url(#gradient-${index})`}
                       strokeWidth="8"
                       fill="transparent"
                       strokeDasharray={`${2.51 * software.level} 251`}
@@ -117,7 +117,7 @@ const Tools: React.FC = () => {
                       className="transition-all duration-1000 ease-out"
                     />
                     <defs>
-                      <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <linearGradient id={`gradient-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor="#3B82F6" />
                         <stop offset="100%" stopColor="#8B5CF6" />
                       </linearGradient>

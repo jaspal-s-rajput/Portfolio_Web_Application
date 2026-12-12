@@ -19,26 +19,24 @@ const About: React.FC = () => {
               Get to know me!
             </h3>
             <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-              Computer Science graduate with hands-on experience in QA automation and backend development, focused on building reliable and scalable web applications. Skilled in Playwright for end-to-end testing, with practical exposure to designing test flows, validating UI behavior, and improving application quality through automation.            </p>
+              QA Automation Engineer with hands-on experience building and maintaining UI and mobile automation using Playwright, TypeScript, Appium, and Java. Comfortable taking ownership of automation setup and developing test coverage from the ground up.
+            </p>
             <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-              Strong foundation in Java, Spring Boot, Hibernate, and MySQL, combined with knowledge of Selenium and API testing. Experienced in applying POM design, debugging test failures, and working within Agile development environments. Focused on delivering reliable, high-quality software through efficient and scalable test automation.
+              Experienced with Page Object Model (POM), Playwright Test, Selenium WebDriver, cross-browser validation via Sauce Labs, TestRail test management, Jira defect investigation, and AI-assisted QA tooling including GitHub Copilot, Sauce Labs failure analysis, and AI-assisted test case design.
             </p>
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
-              Contributed to real-world projects including a smart city grievance system, sports tournament manager, and blood donation platform—focusing on API development, system performance, and test reliability.
-            </p>
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
-              Actively seeking opportunities as an SDET or QA Automation Engineer to deliver high-quality software through efficient, scalable, and modern testing practices.
+            <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+              Backed by a strong backend and frontend foundation in Java, Spring Framework, Hibernate, MySQL, React, and FlutterFlow—with industry experience across enterprise QA automation, Java backend REST API development at Infosys Springboard, and cross-platform e-commerce UI at Byshrium Enterprise.
             </p>
 
             {/* Personal Details */}
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="flex items-center space-x-3">
                 <GraduationCap className="w-5 h-5 text-blue-600" />
-                <span className="text-gray-700 dark:text-gray-300">B.Tech • Computer Science & Engineering </span>
+                <span className="text-gray-700 dark:text-gray-300">B.Tech • Computer Science & Engineering</span>
               </div>
               <div className="flex items-center space-x-3">
                 <MapPin className="w-5 h-5 text-blue-600" />
-                <span className="text-gray-700 dark:text-gray-300">Indore, India</span>
+                <span className="text-gray-700 dark:text-gray-300">Indore, Madhya Pradesh, India</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Calendar className="w-5 h-5 text-blue-600" />
@@ -46,7 +44,7 @@ const About: React.FC = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Heart className="w-5 h-5 text-blue-600" />
-                <span className="text-gray-700 dark:text-gray-300">Open to opportunities</span>
+                <span className="text-gray-700 dark:text-gray-300">Open to QA / SDET opportunities</span>
               </div>
             </div>
           </div>
@@ -58,25 +56,19 @@ const About: React.FC = () => {
               <div className="space-y-4">
                 <div>
                   <h5 className="font-semibold text-gray-900 dark:text-white">Bachelor of Technology</h5>
-                  <p className="text-gray-600 dark:text-gray-300">Computer Science Engineering</p>
-                  {/* <p className="text-sm text-gray-500 dark:text-gray-400">Shri Vaishnav Vidyapeeth Vishwavidyalaya • 2021-2025</p> */}
-                  <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">Shri Vaishnav Vidyapeeth Vishwavidyalaya • 2021-2025</p>
-                  {/* <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">CGPA: 8.15/10</p> */}
+                  <p className="text-gray-600 dark:text-gray-300">Computer Science & Engineering</p>
+                  <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore • 2021–2025</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 font-medium">CGPA: 7.15</p>
                 </div>
                 <div>
                   <h5 className="font-semibold text-gray-900 dark:text-white">Higher Secondary Certificate</h5>
                   <p className="text-gray-600 dark:text-gray-300">Science Stream (PCM)</p>
                   <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">CBSE : Modern International School • 2021</p>
-                  
-                  {/* <p className="text-sm text-gray-500 dark:text-gray-400">CBSE : Modern International School • 2021</p> */}
-                  {/* <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">Percentage: 72%</p> */}
                 </div>
                 <div>
                   <h5 className="font-semibold text-gray-900 dark:text-white">Secondary School Certificate</h5>
                   <p className="text-gray-600 dark:text-gray-300">Science Stream (PCM)</p>
                   <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">CBSE : Kendriya Vidyalaya Sangathan • 2019</p>
-                  {/* <p className="text-sm text-gray-500 dark:text-gray-400">CBSE : Kendriya Vidyalaya Sangathan • 2019</p> */}
-                  {/* <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">Percentage: 76.2%</p> */}
                 </div>
               </div>
             </div>
@@ -88,7 +80,7 @@ const About: React.FC = () => {
                 <div className="text-gray-600 dark:text-gray-300">Year of Experience</div>
               </div>
               <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center">
-                <div className="text-3xl font-bold text-purple-600 mb-2">5+</div>
+                <div className="text-3xl font-bold text-purple-600 mb-2">10+</div>
                 <div className="text-gray-600 dark:text-gray-300">Projects</div>
               </div>
               <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center">
@@ -97,7 +89,7 @@ const About: React.FC = () => {
               </div>
               <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center">
                 <div className="text-3xl font-bold text-orange-600 mb-2">3</div>
-                <div className="text-gray-600 dark:text-gray-300">Internships</div>
+                <div className="text-gray-600 dark:text-gray-300">Industry Roles</div>
               </div>
             </div>
           </div>

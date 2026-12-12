@@ -1,82 +1,95 @@
 import React from 'react';
-import { Code, Database, Globe, Smartphone, Shield, Coffee, BugPlayIcon } from 'lucide-react';
+import { Code, Database, Globe, Smartphone, Shield, Coffee, BugPlayIcon, Sparkles } from 'lucide-react';
 
 const Skills: React.FC = () => {
   const skillCategories = [
     {
+      icon: <BugPlayIcon className="w-8 h-8" />,
+      title: "Automation & Testing",
+      color: "from-indigo-500 to-indigo-600",
+      skills: [
+        { name: "Playwright & Playwright Test", level: 88 },
+        { name: "Page Object Model (POM)", level: 88 },
+        { name: "Appium & Appium Inspector", level: 80 },
+        { name: "Selenium WebDriver", level: 75 },
+        { name: "Sauce Labs (Cross-Browser)", level: 80 },
+      ]
+    },
+    {
+      icon: <Sparkles className="w-8 h-8" />,
+      title: "AI-Assisted QA & Tooling",
+      color: "from-violet-500 to-purple-600",
+      skills: [
+        { name: "GitHub Copilot", level: 85 },
+        { name: "Sauce Labs Failure Analysis", level: 82 },
+        { name: "AI-Assisted Test & Boundary Design (Jira)", level: 84 },
+        { name: "Prompt Engineering for QA", level: 85 },
+      ]
+    },
+    {
       icon: <Code className="w-8 h-8" />,
-      title: "Programming Languages",
+      title: "Programming & Backend",
       color: "from-blue-500 to-blue-600",
       skills: [
+        { name: "TypeScript", level: 82 },
         { name: "Java", level: 88 },
-        { name: "SQL", level: 70 },
-        { name: "JavaScript", level: 65 },
-        { name: "TypeScript", level: 55 }
+        { name: "JavaScript", level: 78 },
+        { name: "SQL", level: 75 },
       ]
     },
     {
       icon: <Coffee className="w-8 h-8" />,
-      title: "Java EE Technologies",
+      title: "Java EE & Frameworks",
       color: "from-green-500 to-green-600",
       skills: [
-        { name: "Spring Framework", level: 80 },
-        { name: "Spring MVC", level: 80 },
-        { name: "Spring Boot", level: 80 },
+        { name: "Spring Framework / Spring Boot", level: 80 },
         { name: "Hibernate", level: 75 },
-        { name: "Maven", level: 75 }
-      ]
-    },
-    {
-      icon: <BugPlayIcon className="w-8 h-8" />,
-      title: "Testing Technologies",
-      color: "from-indigo-500 to-indigo-600",
-      skills: [
-        { name: "Playwright", level: 75 },
-        { name: "Selenium", level: 60 },
-        { name: "API Testing (REST Assured)", level: 58 },
-        { name: "K6", level: 55 },
+        { name: "Maven", level: 80 },
+        { name: "RESTful APIs", level: 80 },
       ]
     },
     {
       icon: <Globe className="w-8 h-8" />,
-      title: "Web Technologies",
+      title: "Web & Cross-Platform",
       color: "from-purple-500 to-purple-600",
       skills: [
-        { name: "HTML5", level: 90 },
-        { name: "CSS3", level: 70 },
         { name: "React.js", level: 80 },
-        { name: "Tailwind CSS", level: 75 },
-        { name: "Vite", level: 78 },
-      ]
-    },
-    {
-      icon: <Shield className="w-8 h-8" />,
-      title: "Version Control",
-      color: "from-orange-500 to-orange-600",
-      skills: [
-        { name: "Git/GitHub", level: 70 },
-        { name: "Github Desktop", level: 95 },
-        { name: "BitBucket", level: 80 },
+        { name: "HTML5 & CSS3", level: 85 },
+        { name: "Tailwind CSS", level: 78 },
+        { name: "FlutterFlow", level: 75 },
       ]
     },
     {
       icon: <Database className="w-8 h-8" />,
-      title: "Databases",
+      title: "Databases & Build Tools",
       color: "from-teal-500 to-teal-600",
       skills: [
         { name: "MySQL", level: 85 },
-        { name: "PostgreSQL", level: 50 }
+        { name: "Node.js", level: 75 },
+        { name: "ESLint", level: 78 },
+        { name: "JMeter", level: 70 },
+      ]
+    },
+    {
+      icon: <Shield className="w-8 h-8" />,
+      title: "QA Process & Version Control",
+      color: "from-orange-500 to-orange-600",
+      skills: [
+        { name: "Git / GitHub / BitBucket", level: 82 },
+        { name: "Jira & Defect Lifecycle", level: 88 },
+        { name: "TestRail", level: 85 },
       ]
     },
     {
       icon: <Smartphone className="w-8 h-8" />,
-      title: "Mobile Development",
+      title: "Mobile & E2E Validation",
       color: "from-pink-500 to-pink-600",
       skills: [
-        { name: "FlutterFlow", level: 75 }
+        { name: "Mobile UI Automation (Appium + Java)", level: 80 },
+        { name: "Functional, Regression & E2E Testing", level: 90 },
+        { name: "Sanity & Smoke Suites", level: 88 },
       ]
     },
-    
   ];
 
   return (
@@ -87,7 +100,7 @@ const Skills: React.FC = () => {
             Technical Skills
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            A comprehensive overview of my technical expertise across various domains of software development
+            A comprehensive overview of my QA automation, AI-assisted testing, and full-stack software engineering capabilities
           </p>
         </div>
 
@@ -129,12 +142,13 @@ const Skills: React.FC = () => {
         {/* Additional Skills */}
         <div className="mt-16 text-center">
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
-            Additional Competencies
+            Testing & Engineering Competencies
           </h3>
           <div className="flex flex-wrap justify-center gap-4">
             {[
-              "Data Structures", "RESTful APIs", "Object-Oriented Development", "Agile Development", "SDLC", "STLC",
-               "Problem Solving", "Team Leadership", "Bug Lifecycle"
+              "Functional Testing", "Regression Testing", "Sanity Testing", "Smoke Testing",
+              "End-to-End Testing", "UI Testing", "Defect Lifecycle", "SDLC", "STLC",
+              "Agile Release Workflows", "Data Structures", "Object-Oriented Development"
             ].map((skill, index) => (
               <span
                 key={index}

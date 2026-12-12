@@ -7,60 +7,52 @@ import LiseInfotechLogo from "../media/liseInfotech.png";
 const Experience: React.FC = () => {
   const experiences = [
     {
-      title: "Software Developer Engineer in Test",
+      title: "QA Automation Engineer",
       company: "Lise Infotech Pvt. Ltd.",
-      location: "Indore",
-      duration: "Mar 2025 - Present",
+      location: "Indore, Madhya Pradesh, India",
+      duration: "Apr 2026 - Present",
       type: "Full-Time",
       logo: LiseInfotechLogo,
       achievements: [
-        "Developed and maintained UI automation test scripts using Playwright with TypeScript for enterprise web applications ",
-        "Performed functional and end-to-end UI testing across PREP (Pre-Production) and INTE (Integration) environments ",
-        "Automated validation of user-facing workflows including forms, UI components, navigation flows, and core application functionalities ",
-        "Executed regression testing to validate feature enhancements, UI updates, and release stability during Agile sprint cycles ",
-        "Maintained and updated Page Object Model (POM) based test scripts according to ongoing application changes ",
-        "Investigated UI issues, locator failures, and automation maintenance challenges during test execution ",
-        "Collaborated with SDETs, developers, Scrum Masters, and cross-functional stakeholders for issue tracking and test validation ",
-        "Worked with Git and Bitbucket for version control, test updates, and pull request workflows ",
-        "Participated in sprint meetings, Jira task tracking, and project communication using Slack and Microsoft Teams ",
-        "Reduced repetitive manual UI validation efforts through automation of recurring test scenarios",
-        "Contributed to automation efforts for client-facing web platforms associated with international enterprise projects"
+        "Build and maintain automated tests for web applications using Playwright and TypeScript, leveraging AI-assisted test generation to accelerate scripting",
+        "Develop UI automation following the Page Object Model (POM) approach, creating reusable page components and maintainable test cases",
+        "Execute automated test cases across environments and run cross-browser validation via Sauce Labs to ensure application stability",
+        "Perform manual functional, regression, and end-to-end testing across multiple projects, managing tests in TestRail",
+        "Work on mobile application automation using Appium and Java, setting up the automation structure and test cases from the ground up",
+        "Investigate application issues using AI-assisted log analysis, report defects in Jira, and validate fixes across release cycles",
+        "Work with TypeScript, Java, Playwright, Appium, Selenium WebDriver, Sauce Labs, Git, Jira, TestRail, Maven, and JMeter"
       ],
-      technologies: ["Java", "TypeScript", "Playwright", "Selenium WebDriver", "TestNG", "XPath/CSS Selectors", "TestRail", "Jira", "Optimizely"],
+      technologies: ["TypeScript", "Java", "Playwright", "Appium", "Selenium WebDriver", "Sauce Labs", "Git", "Jira", "TestRail", "Maven", "JMeter"],
       current: true
     },
     {
       title: "Java Developer Intern",
-      company: "Infosys Pvt. Ltd.",
-      location: "Remote",
+      company: "Infosys Springboard",
+      location: "Bengaluru, Karnataka, India",
       duration: "Nov 2025 - Jan 2026",
       type: "Internship",
       logo: "https://static.vecteezy.com/system/resources/previews/020/336/451/non_2x/infosys-logo-infosys-icon-free-free-vector.jpg",
       achievements: [
         "Developed backend modules for a civic issue management system using Java and MySQL",
         "Designed and implemented REST APIs for complaint submission, tracking, and status updates",
-        "Structured database schema for efficient storage and retrieval of complaint data",
-        "Participated in Agile development cycles including sprint planning and code reviews",
-        "Debugged and optimized backend logic to improve system performance and reliability"
+        "Structured database schema for storage and retrieval of complaint data",
+        "Participated in Agile development activities including sprint planning and code reviews"
       ],
-      technologies: ["Java EE", "Spring Framework", "Tailwind CSS", "MySQL", "GitHub"],
+      technologies: ["Java", "Spring Framework", "MySQL", "REST APIs", "GitHub"],
       current: false
     },
     {
       title: "Frontend Developer Intern",
-      company: "Byshrium Enterprises Pvt. Ltd.",
-      location: "Bhopal, India",
-      duration: "20 Feb 2025 - 22 May 2025",
+      company: "Byshrium Enterprise Pvt. Ltd.",
+      location: "Indore, Madhya Pradesh, India",
+      duration: "Feb 2025 - May 2025",
       type: "Internship",
       logo: Byshrium,
       achievements: [
-        "Designed and developed responsive UI components for an Automotive e-com using FlutterFlow",
-        "Collaborated with cross-functional team of developers & designers following Agile methodology",
-        "Integrated APIs to ensure seamless frontend-backend interaction",
-        "Contributed to optimizing UI/UX workflows, improving UX & consistency across devices",
-        "Developed cross-platorm applicaxtion for both Desktop & Mobile using Flutter"
+        "Developed responsive UI components using FlutterFlow for an e-commerce platform",
+        "Designed user-focused interfaces and integrated frontend components with backend APIs for dynamic data rendering"
       ],
-      technologies: ["FlutterFlow", "Firebase", "Canva"],
+      technologies: ["FlutterFlow", "Firebase", "REST APIs", "Canva"],
       current: false
     },
   ];
@@ -180,10 +172,10 @@ const Experience: React.FC = () => {
             <div className="grid md:grid-cols-3 gap-8">
               <div>
                 <div className="text-3xl font-bold text-blue-600 mb-2">1+</div>
-                <div className="text-gray-600 dark:text-gray-300">Months of Experience</div>
+                <div className="text-gray-600 dark:text-gray-300">Year of Experience</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-purple-600 mb-2">5+</div>
+                <div className="text-3xl font-bold text-purple-600 mb-2">10+</div>
                 <div className="text-gray-600 dark:text-gray-300">Projects Completed</div>
               </div>
               <div>

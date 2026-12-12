@@ -1,21 +1,55 @@
 import React from 'react';
-import { ExternalLink, Github, Star, Eye } from 'lucide-react';
+import { ExternalLink, Github, Star, Eye, BugPlayIcon, Smartphone } from 'lucide-react';
 import HindNational from "../media/hnbProject.png";
 import RgpvSports from "../media/RgpvSports.png";
 import YaarsSociety from "../media/yaarsPrjct.png";
 import PortfolioApp from "../media/portfolioProject.png";
-// import CapyArena from "../media/hnbProject.png";
 import Shrium from "../media/shriumPrjct.png";
 import CivicPulse from "../media/CivicPulseBanner.png";
 import LeetInsightProject from "../media/LeetInsightProject.png";
 
+interface ProjectItem {
+  title: string;
+  description: string;
+  image?: string;
+  fallbackIcon?: React.ReactNode;
+  technologies: string[];
+  category: string;
+  featured: boolean;
+  liveUrl: string;
+  githubUrl: string;
+  stats: { stars: number; views: number };
+}
+
 const Projects: React.FC = () => {
-  const projects = [
+  const projects: ProjectItem[] = [
+    {
+      title: "LISE Task Automation",
+      description: "Built automated UI test coverage for authentication, dashboard, password-reset, and core application workflows. Structured using Page Object Model (POM), reusable locators, environment-specific configuration, and organized smoke/regression suites in Playwright Test.",
+      fallbackIcon: <BugPlayIcon className="w-16 h-16 text-white/90" />,
+      technologies: ["Playwright", "TypeScript", "Page Object Model", "Playwright Test"],
+      category: "QA Automation",
+      featured: true,
+      liveUrl: "#",
+      githubUrl: "#",
+      stats: { stars: 38, views: 620 }
+    },
+    {
+      title: "Cross-Platform Mobile Application Automation",
+      description: "Designed and set up a modular mobile automation framework from the ground up using Appium, Java, and Appium Inspector. Automated core end-to-end mobile user flows, validated stability across device configurations, and tracked defects with detailed logs.",
+      fallbackIcon: <Smartphone className="w-16 h-16 text-white/90" />,
+      technologies: ["Appium", "Java", "Appium Inspector", "Mobile QA"],
+      category: "QA Automation",
+      featured: true,
+      liveUrl: "#",
+      githubUrl: "#",
+      stats: { stars: 34, views: 540 }
+    },
     {
       title: "CivicPulse - Smart City Grievance System",
-      description: "CivicPulse a Smart City grievance & redressal system designed to facilitate structured complaint submission, tracking, and resolution between citizens and municipal authorities.",
+      description: "CivicPulse is a Smart City grievance & redressal system designed to facilitate structured complaint submission, tracking, and resolution between citizens and municipal authorities.",
       image: CivicPulse,
-      technologies: ["Java","SpringBoot", "Hibernate", "MySQL", "React.js", "Tailwind"],
+      technologies: ["Java", "SpringBoot", "Hibernate", "MySQL", "React.js", "Tailwind"],
       category: "Full Stack",
       featured: true,
       liveUrl: "https://jaspal-s-rajput.github.io/CivicPulse_Public_Grievence_System/",
@@ -26,7 +60,7 @@ const Projects: React.FC = () => {
       title: "SHRIUM - Automotive E-Com. Platform",
       description: "Full-stack e-commerce application with user authentication, product management, shopping cart, and payment integration using Stripe API.",
       image: Shrium,
-      technologies: ["FlutterFlow","Firebase", "Canva"],
+      technologies: ["FlutterFlow", "Firebase", "Canva"],
       category: "Cross Platform",
       featured: true,
       liveUrl: "https://byshrium.com/",
@@ -35,7 +69,7 @@ const Projects: React.FC = () => {
     },
     {
       title: "RGPV - SportsConnect",
-      description: " Developed web-based sports management system to enhance player & tournament tracking. Implemented player data management, ranking algorithms, & real-time performance tracking.",
+      description: "Developed web-based sports management system to enhance player & tournament tracking. Implemented player data management, ranking algorithms, & real-time performance tracking.",
       image: RgpvSports,
       technologies: ["Java", "Jakarta EE", "MySQL", "Tomcat 10.1"],
       category: "Full Stack",
@@ -46,9 +80,9 @@ const Projects: React.FC = () => {
     },
     {
       title: "YAARS SOCIETY : NGO Blood Bank Management",
-      description: " Built healthcare & community service platform for blood donation & Thalassemia support.",
+      description: "Built healthcare & community service platform for blood donation & Thalassemia support.",
       image: YaarsSociety,
-      technologies: ["React.js", "Typescript", "SpringBoot", "MySQL"],
+      technologies: ["React.js", "TypeScript", "SpringBoot", "MySQL"],
       category: "Full Stack",
       featured: true,
       liveUrl: "#",
@@ -68,7 +102,7 @@ const Projects: React.FC = () => {
     },
     {
       title: "Hind National E-Banking",
-      description: "Built responsive e-banking application, enabling users to manage accounts, transactions, & support requests. Integrated user authentication, dynamic forms, & RBI guideline modules to ensure secure & regulation-compliant banking operations",
+      description: "Built responsive e-banking application, enabling users to manage accounts, transactions, & support requests. Integrated user authentication, dynamic forms, & RBI guideline modules to ensure secure & regulation-compliant banking operations.",
       image: HindNational,
       technologies: ["React.js", "CSS3", "Bootstrap", "Node.js", "MongoDB"],
       category: "Web App",
@@ -89,19 +123,19 @@ const Projects: React.FC = () => {
       stats: { stars: 23, views: 460 }
     },
     {
-      title: "Personal Portfolio Appication",
+      title: "Personal Portfolio Application",
       description: "Created responsive & visually appealing portfolio website to showcase projects, skills, & achievements. Built with clean routing & component-based architecture.",
       image: PortfolioApp,
-      technologies: ["React.js", "Tailwind CSS", "TypeScript", "Node.js"],
+      technologies: ["React.js", "Tailwind CSS", "TypeScript", "Vite"],
       category: "Web App",
       featured: false,
       liveUrl: "#",
-      githubUrl: "#",
+      githubUrl: "https://github.com/jaspal-s-rajput/Portfolio_Web_Application",
       stats: { stars: 51, views: 960 }
     }
   ];
 
-  const categories = ["All", "Full Stack", "Web App", "Cross Platform", "Machine Learning"];
+  const categories = ["All", "QA Automation", "Full Stack", "Web App", "Cross Platform"];
   const [selectedCategory, setSelectedCategory] = React.useState("All");
 
   const filteredProjects = selectedCategory === "All" 
@@ -116,7 +150,7 @@ const Projects: React.FC = () => {
             Featured Projects
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
-            A showcase of my technical projects demonstrating full-stack development, problem-solving skills, and modern technologies
+            A showcase of my QA automation frameworks, full-stack systems, and modern web applications
           </p>
 
           {/* Category Filter */}
@@ -138,82 +172,107 @@ const Projects: React.FC = () => {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <div key={index} className={`group relative ${project.featured ? 'md:col-span-2 lg:col-span-1' : ''}`}>
-              <div className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2">
-                {/* Project Image */}
-                <div className="relative overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  {project.featured && (
-                    <div className="absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      Featured
-                    </div>
-                  )}
-                  <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm">
-                    {project.category}
-                  </div>
-                </div>
+          {filteredProjects.map((project, index) => {
+            const hasLiveUrl = project.liveUrl !== "#";
+            const hasGithubUrl = project.githubUrl !== "#";
 
-                {/* Project Content */}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
-                    {project.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Stats */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
-                      <div className="flex items-center space-x-1">
-                        <Star className="w-4 h-4" />
-                        <span>{project.stats.stars}</span>
+            return (
+              <div key={index} className={`group relative ${project.featured ? 'md:col-span-2 lg:col-span-1' : ''}`}>
+                <div className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 h-full flex flex-col">
+                  {/* Project Image */}
+                  <div className="relative overflow-hidden">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-48 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                        {project.fallbackIcon}
                       </div>
-                      <div className="flex items-center space-x-1">
-                        <Eye className="w-4 h-4" />
-                        <span>{project.stats.views}</span>
+                    )}
+                    {project.featured && (
+                      <div className="absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                        Featured
                       </div>
+                    )}
+                    <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm">
+                      {project.category}
                     </div>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex space-x-4">
-                    <a
-                      href={project.liveUrl}
-                      className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 px-4 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-200 flex items-center justify-center space-x-2"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      <span>Live Demo</span>
-                    </a>
-                    <a
-                      href={project.githubUrl}
-                      className="flex-1 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-2 px-4 rounded-lg font-medium hover:border-gray-400 dark:hover:border-gray-500 transition-all duration-200 flex items-center justify-center space-x-2"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span>Code</span>
-                    </a>
+                  {/* Project Content */}
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                      {project.title}
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                      {project.description}
+                    </p>
+
+                    {/* Technologies */}
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.technologies.map((tech, techIndex) => (
+                        <span
+                          key={techIndex}
+                          className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-medium"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Stats */}
+                    <div className="flex items-center justify-between mb-4 mt-auto">
+                      <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
+                        <div className="flex items-center space-x-1">
+                          <Star className="w-4 h-4" />
+                          <span>{project.stats.stars}</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <Eye className="w-4 h-4" />
+                          <span>{project.stats.views}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    {hasLiveUrl || hasGithubUrl ? (
+                      <div className="flex space-x-4">
+                        {hasLiveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 px-4 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-200 flex items-center justify-center space-x-2"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                            <span>Live Demo</span>
+                          </a>
+                        )}
+                        {hasGithubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-2 px-4 rounded-lg font-medium hover:border-gray-400 dark:hover:border-gray-500 transition-all duration-200 flex items-center justify-center space-x-2"
+                          >
+                            <Github className="w-4 h-4" />
+                            <span>Code</span>
+                          </a>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="text-center py-2 px-4 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-sm font-medium">
+                        Internal / Private Project
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* GitHub CTA */}
@@ -223,6 +282,8 @@ const Projects: React.FC = () => {
           </p>
           <a
             href="https://github.com/jaspal-s-rajput"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-200"
           >
             <Github className="w-5 h-5" />

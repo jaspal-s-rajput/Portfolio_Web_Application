@@ -19,7 +19,7 @@ const Hobbies: React.FC = () => {
       description: "Passionate chess player with a strong competitive background. Participated in multiple regional and national-level tournaments.",
       image: "https://wallpapers.com/images/featured/chess-background-na0c3ufv4kcfdcmk.jpg",
       color: "from-purple-500 to-pink-500",
-      stats: "500+ proffesional matches"
+      stats: "500+ competitive matches"
     },
     {
       icon: <Palette className="w-8 h-8" />,
@@ -149,9 +149,9 @@ const Hobbies: React.FC = () => {
                   { year: "2022", milestone: "Learnt more about Java EE Technologies" },
                   { year: "2023", milestone: "Started Projects on Java based Web Application" },
                   { year: "2024", milestone: "Worked on Minor and Major Projects for fulfillment of B.Tech." },
-                  { year: "2025", milestone: "Internship at Byshrium Ent. Pvt. Ltd. developed Cross-Platform Application (Desktop/IOS/Android)" },
-                  { year: "2025-26", milestone: "Internship at Infosys Pvt. Ltd. as Java Backend Developer" },
-                  { year: "2026", milestone: "Joined Lise Infotech Pvt. Ltd. team as SDET" },
+                  { year: "2025", milestone: "Frontend Developer Intern at Byshrium Enterprise Pvt. Ltd. building e-commerce UI in FlutterFlow" },
+                  { year: "2025-26", milestone: "Java Developer Intern at Infosys Springboard building civic issue REST APIs" },
+                  { year: "2026", milestone: "Joined Lise Infotech Pvt. Ltd. as QA Automation Engineer (Playwright, TypeScript & Appium)" },
                 ].map((item, index) => (
                   <div key={index} className={`flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
                     <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>

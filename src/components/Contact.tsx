@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, SquareCode, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle } from 'lucide-react';
 import { SiLeetcode, SiX } from "react-icons/si";
 
 const Contact: React.FC = () => {
@@ -21,7 +21,11 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
+    const subject = encodeURIComponent(formData.subject || 'Portfolio Inquiry');
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:jaspalsinghrajput128@gmail.com?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
     setTimeout(() => {
       setIsSubmitted(false);
@@ -33,20 +37,20 @@ const Contact: React.FC = () => {
     {
       icon: <Mail className="w-6 h-6" />,
       label: "Email",
-      value: "rajputjaspalsingh12@gmail.com",
-      href: "mailto:rajputjaspalsingh12@gmail.com"
+      value: "jaspalsinghrajput128@gmail.com",
+      href: "mailto:jaspalsinghrajput128@gmail.com"
     },
     {
       icon: <Phone className="w-6 h-6" />,
       label: "Phone",
-      value: "+91 XXXXXXXX88",
-      href: "tel:+91 XXXXXXXXX88"
+      value: "+91 7987495417",
+      href: "tel:+917987495417"
     },
     {
       icon: <MapPin className="w-6 h-6" />,
       label: "Location",
       value: "Indore, Madhya Pradesh, India",
-      href: "#"
+      href: undefined
     }
   ];
 
@@ -66,14 +70,14 @@ const Contact: React.FC = () => {
     {
       icon: <Linkedin className="w-6 h-6" />,
       label: "LinkedIn",
-      href: "http://www.linkedin.com/in/jaspal-singh-rajput-a63321214",
+      href: "https://www.linkedin.com/in/jaspal-singh-rajput-a63321214",
       color: "hover:text-blue-600"
     },
     {
       icon: <SiX className="w-6 h-6" />,
-      label: "Twitter",
+      label: "X",
       href: "https://x.com/jaspal_s_rajput",
-      color: "hover:text-white"
+      color: "hover:text-gray-900 dark:hover:text-white"
     },
   ];
 
@@ -85,7 +89,7 @@ const Contact: React.FC = () => {
             Get In Touch
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology
+            I'm always open to discussing QA automation opportunities, exciting engineering projects, or connecting over technology
           </p>
         </div>
 
@@ -97,32 +101,45 @@ const Contact: React.FC = () => {
             </h3>
             
             <p className="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-              I'm currently seeking internship opportunities and open to collaborating on exciting projects. 
-              Whether you're looking for a dedicated developer, have a project idea, or just want to connect, 
-              I'd love to hear from you!
+              Whether you're looking for a dedicated QA Automation Engineer / SDET, want to discuss Playwright or Appium automation architecture, or just want to connect, I'd love to hear from you!
             </p>
 
             {/* Contact Info */}
             <div className="space-y-6 mb-8">
-              {contactInfo.map((info, index) => (
-                <a
-                  key={index}
-                  href={info.href}
-                  className="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group"
-                >
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-200">
-                    {info.icon}
-                  </div>
-                  <div>
-                    <div className="font-semibold text-gray-900 dark:text-white">
-                      {info.label}
+              {contactInfo.map((info, index) => {
+                const content = (
+                  <>
+                    <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-200">
+                      {info.icon}
                     </div>
-                    <div className="text-gray-600 dark:text-gray-300">
-                      {info.value}
+                    <div>
+                      <div className="font-semibold text-gray-900 dark:text-white">
+                        {info.label}
+                      </div>
+                      <div className="text-gray-600 dark:text-gray-300">
+                        {info.value}
+                      </div>
                     </div>
+                  </>
+                );
+
+                return info.href ? (
+                  <a
+                    key={index}
+                    href={info.href}
+                    className="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group"
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div
+                    key={index}
+                    className="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl group"
+                  >
+                    {content}
                   </div>
-                </a>
-              ))}
+                );
+              })}
             </div>
 
             {/* Social Links */}
@@ -135,6 +152,8 @@ const Contact: React.FC = () => {
                   <a
                     key={index}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 ${social.color} transition-all duration-200 hover:scale-110`}
                     aria-label={social.label}
                   >
@@ -149,11 +168,11 @@ const Contact: React.FC = () => {
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span className="font-semibold text-green-700 dark:text-green-400">
-                  Available for opportunities
+                  Open to QA Automation & SDET opportunities
                 </span>
               </div>
               <p className="text-green-600 dark:text-green-300 text-sm mt-2">
-                Currently seeking internship positions and open to freelance projects
+                Currently working as a QA Automation Engineer and open to collaborating on impactful quality engineering initiatives
               </p>
             </div>
           </div>
@@ -266,19 +285,21 @@ const Contact: React.FC = () => {
           </h3>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://calendly.com"
+              href="tel:+917987495417"
               className="px-8 py-3 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-all duration-200"
             >
-              📅 Schedule a Call
+              📞 Call +91 7987495417
             </a>
             <a
-              href="/resume.pdf"
+              href="mailto:jaspalsinghrajput128@gmail.com?subject=Resume%20Request%20-%20Jaspal%20Singh%20Rajput"
               className="px-8 py-3 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-lg font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-all duration-200"
             >
-              📄 Download Resume
+              📄 Request Resume
             </a>
             <a
-              href="http://www.linkedin.com/in/jaspal-singh-rajput-a63321214"
+              href="https://www.linkedin.com/in/jaspal-singh-rajput-a63321214"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-3 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-lg font-medium hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-all duration-200"
             >
               💼 Connect on LinkedIn
