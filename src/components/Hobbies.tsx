@@ -18,6 +18,109 @@ import {
 import Art from "../media/art.png";
 import Sports from "../media/sport.jpg";
 
+type JourneyStage = 'Foundations' | 'Engineering' | 'Industry';
+
+interface JourneyStop {
+  stopNumber: string;
+  year: string;
+  stage: JourneyStage;
+  phase: string;
+  title: string;
+  brief: string;
+  detail: string;
+  tags: string[];
+  current?: boolean;
+}
+
+const STEP_WIDTH = 230;
+const START_X = 125;
+const TOP_Y = 66;
+const BOTTOM_Y = 178;
+
+const JOURNEY_MILESTONES: JourneyStop[] = [
+  {
+    stopNumber: "01",
+    year: "2020",
+    stage: "Foundations",
+    phase: "Exploration",
+    title: "Started Exploring Web Development Fundamentals",
+    brief: "HTML structure, CSS layouts & responsive web basics",
+    detail: "Discovered how websites work under the hood—experimenting with HTML structure, CSS layouts, and responsive design basics.",
+    tags: ["HTML5", "CSS3", "Web Fundamentals"]
+  },
+  {
+    stopNumber: "02",
+    year: "2021",
+    stage: "Foundations",
+    phase: "Core Programming",
+    title: "Began Programming in Java",
+    brief: "Object-oriented design, data structures & problem solving",
+    detail: "Built strong programming fundamentals in object-oriented design, problem solving, and data structures using Java.",
+    tags: ["Java", "OOP", "Problem Solving"]
+  },
+  {
+    stopNumber: "03",
+    year: "2022",
+    stage: "Engineering",
+    phase: "Backend Foundations",
+    title: "Learned Java EE Technologies & Backend Patterns",
+    brief: "Server-side Java, database connectivity & multi-tier design",
+    detail: "Dived into server-side Java, database connectivity, and structured application architecture for multi-tier web systems.",
+    tags: ["Java EE", "Jakarta EE", "MySQL"]
+  },
+  {
+    stopNumber: "04",
+    year: "2023",
+    stage: "Engineering",
+    phase: "Application Building",
+    title: "Started Building Java-Based Web Applications",
+    brief: "Tournament & community web platforms on Tomcat + MySQL",
+    detail: "Applied backend and database concepts to real projects like tournament and community management platforms.",
+    tags: ["Tomcat", "MySQL", "Full-Stack Web"]
+  },
+  {
+    stopNumber: "05",
+    year: "2024",
+    stage: "Engineering",
+    phase: "Academic Engineering",
+    title: "Built Academic Full-Stack Projects During B.Tech. in CSE",
+    brief: "End-to-end Spring Boot, Hibernate & React.js systems",
+    detail: "Engineered end-to-end systems during B.Tech. in Computer Science & Engineering, pairing React frontends with Spring Boot APIs.",
+    tags: ["Spring Boot", "Hibernate", "React.js"]
+  },
+  {
+    stopNumber: "06",
+    year: "2025",
+    stage: "Industry",
+    phase: "Industry Internship",
+    title: "Frontend Developer Intern at Byshrium Enterprise Pvt. Ltd.",
+    brief: "Responsive FlutterFlow e-commerce UI & backend API integration",
+    detail: "Developed responsive UI components using FlutterFlow for an automotive e-commerce platform and integrated frontend modules with backend APIs.",
+    tags: ["FlutterFlow", "Firebase", "REST APIs"]
+  },
+  {
+    stopNumber: "07",
+    year: "2025–26",
+    stage: "Industry",
+    phase: "Backend Internship",
+    title: "Java Developer Intern at Infosys Springboard",
+    brief: "Civic issue Java & MySQL REST APIs in Agile sprint cycles",
+    detail: "Built Java & MySQL backend modules and REST APIs for a civic issue management system while working in Agile sprint and code-review cycles.",
+    tags: ["Java", "Spring Framework", "MySQL", "REST APIs"]
+  },
+  {
+    stopNumber: "08",
+    year: "2026",
+    stage: "Industry",
+    phase: "Current Role",
+    title: "Joined Lise Infotech Pvt. Ltd. as QA Automation Engineer",
+    brief: "Playwright + TypeScript UI suites, Appium + Java mobile QA & AI workflows",
+    detail: "Building and maintaining Playwright + TypeScript web UI suites and ground-up Appium + Java mobile automation with AI-assisted QA workflows.",
+    tags: ["Playwright", "TypeScript", "Appium", "Sauce Labs"],
+    current: true
+  }
+];
+
 const Hobbies: React.FC = () => {
   const visualSpotlights = [
     {
@@ -75,122 +178,19 @@ const Hobbies: React.FC = () => {
     }
   ];
 
-  type JourneyStage = 'Foundations' | 'Engineering' | 'Industry';
-
-  interface JourneyStop {
-    stopNumber: string;
-    year: string;
-    stage: JourneyStage;
-    phase: string;
-    title: string;
-    brief: string;
-    detail: string;
-    tags: string[];
-    current?: boolean;
-  }
-
-  const journeyMilestones: JourneyStop[] = [
-    {
-      stopNumber: "01",
-      year: "2020",
-      stage: "Foundations",
-      phase: "Exploration",
-      title: "Started Exploring Web Development Fundamentals",
-      brief: "HTML structure, CSS layouts & responsive web basics",
-      detail: "Discovered how websites work under the hood—experimenting with HTML structure, CSS layouts, and responsive design basics.",
-      tags: ["HTML5", "CSS3", "Web Fundamentals"]
-    },
-    {
-      stopNumber: "02",
-      year: "2021",
-      stage: "Foundations",
-      phase: "Core Programming",
-      title: "Began Programming in Java",
-      brief: "Object-oriented design, data structures & problem solving",
-      detail: "Built strong programming fundamentals in object-oriented design, problem solving, and data structures using Java.",
-      tags: ["Java", "OOP", "Problem Solving"]
-    },
-    {
-      stopNumber: "03",
-      year: "2022",
-      stage: "Engineering",
-      phase: "Backend Foundations",
-      title: "Learned Java EE Technologies & Backend Patterns",
-      brief: "Server-side Java, database connectivity & multi-tier design",
-      detail: "Dived into server-side Java, database connectivity, and structured application architecture for multi-tier web systems.",
-      tags: ["Java EE", "Jakarta EE", "MySQL"]
-    },
-    {
-      stopNumber: "04",
-      year: "2023",
-      stage: "Engineering",
-      phase: "Application Building",
-      title: "Started Building Java-Based Web Applications",
-      brief: "Tournament & community web platforms on Tomcat + MySQL",
-      detail: "Applied backend and database concepts to real projects like tournament and community management platforms.",
-      tags: ["Tomcat", "MySQL", "Full-Stack Web"]
-    },
-    {
-      stopNumber: "05",
-      year: "2024",
-      stage: "Engineering",
-      phase: "Academic Engineering",
-      title: "Built Academic Full-Stack Projects During B.Tech. in CSE",
-      brief: "End-to-end Spring Boot, Hibernate & React.js systems",
-      detail: "Engineered end-to-end systems during B.Tech. in Computer Science & Engineering, pairing React frontends with Spring Boot APIs.",
-      tags: ["Spring Boot", "Hibernate", "React.js"]
-    },
-    {
-      stopNumber: "06",
-      year: "2025",
-      stage: "Industry",
-      phase: "Industry Internship",
-      title: "Frontend Developer Intern at Byshrium Enterprise Pvt. Ltd.",
-      brief: "Responsive FlutterFlow e-commerce UI & backend API integration",
-      detail: "Developed responsive UI components using FlutterFlow for an automotive e-commerce platform and integrated frontend modules with backend APIs.",
-      tags: ["FlutterFlow", "Firebase", "REST APIs"]
-    },
-    {
-      stopNumber: "07",
-      year: "2025–26",
-      stage: "Industry",
-      phase: "Backend Internship",
-      title: "Java Developer Intern at Infosys Springboard",
-      brief: "Civic issue Java & MySQL REST APIs in Agile sprint cycles",
-      detail: "Built Java & MySQL backend modules and REST APIs for a civic issue management system while working in Agile sprint and code-review cycles.",
-      tags: ["Java", "Spring Framework", "MySQL", "REST APIs"]
-    },
-    {
-      stopNumber: "08",
-      year: "2026",
-      stage: "Industry",
-      phase: "Current Role",
-      title: "Joined Lise Infotech Pvt. Ltd. as QA Automation Engineer",
-      brief: "Playwright + TypeScript UI suites, Appium + Java mobile QA & AI workflows",
-      detail: "Building and maintaining Playwright + TypeScript web UI suites and ground-up Appium + Java mobile automation with AI-assisted QA workflows.",
-      tags: ["Playwright", "TypeScript", "Appium", "Sauce Labs"],
-      current: true
-    }
-  ];
-
   const [stageFilter, setStageFilter] = useState<'All' | JourneyStage>('All');
-  const [selectedStopIdx, setSelectedStopIdx] = useState<number>(journeyMilestones.length - 1);
+  const [selectedStopIdx, setSelectedStopIdx] = useState<number>(JOURNEY_MILESTONES.length - 1);
   const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(false);
   const roadScrollRef = useRef<HTMLDivElement | null>(null);
 
   const displayedStops =
     stageFilter === 'All'
-      ? journeyMilestones
-      : journeyMilestones.filter((stop) => stop.stage === stageFilter);
+      ? JOURNEY_MILESTONES
+      : JOURNEY_MILESTONES.filter((stop) => stop.stage === stageFilter);
 
   const safeSelectedIdx = Math.min(selectedStopIdx, Math.max(0, displayedStops.length - 1));
-  const activeStop = displayedStops[safeSelectedIdx] ?? journeyMilestones[0];
+  const activeStop = displayedStops[safeSelectedIdx] ?? JOURNEY_MILESTONES[0];
 
-  // Dynamic winding SVG road geometry (scales automatically as new entries are added)
-  const STEP_WIDTH = 230;
-  const START_X = 125;
-  const TOP_Y = 66;
-  const BOTTOM_Y = 178;
   const totalStopsWithFuture = displayedStops.length + 1;
   const roadWidth = Math.max(920, START_X * 2 + (totalStopsWithFuture - 1) * STEP_WIDTH);
 
@@ -249,11 +249,14 @@ const Hobbies: React.FC = () => {
   React.useEffect(() => {
     const container = roadScrollRef.current;
     if (!container) return;
-    const lastIdx = Math.max(0, displayedStops.length - 1);
+    const count =
+      stageFilter === 'All'
+        ? JOURNEY_MILESTONES.length
+        : JOURNEY_MILESTONES.filter((stop) => stop.stage === stageFilter).length;
+    const lastIdx = Math.max(0, count - 1);
     setSelectedStopIdx(lastIdx);
-    const targetX = (stopCoords[lastIdx]?.x ?? 0) - container.clientWidth / 2;
+    const targetX = START_X + lastIdx * STEP_WIDTH - container.clientWidth / 2;
     container.scrollTo({ left: Math.max(0, targetX), behavior: 'smooth' });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stageFilter]);
 
   React.useEffect(() => {
@@ -262,9 +265,9 @@ const Hobbies: React.FC = () => {
       setSelectedStopIdx((prev) => {
         const next = (prev + 1) % displayedStops.length;
         const container = roadScrollRef.current;
-        if (container && stopCoords[next]) {
+        if (container) {
           container.scrollTo({
-            left: Math.max(0, stopCoords[next].x - container.clientWidth / 2),
+            left: Math.max(0, START_X + next * STEP_WIDTH - container.clientWidth / 2),
             behavior: 'smooth'
           });
         }
@@ -272,7 +275,6 @@ const Hobbies: React.FC = () => {
       });
     }, 1700);
     return () => window.clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAutoPlaying, displayedStops.length]);
 
   return (

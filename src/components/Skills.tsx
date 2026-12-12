@@ -20,7 +20,6 @@ interface SkillCategory {
   accentGradient: string;
   badgeClasses: string;
   pillHoverClasses: string;
-  featured?: boolean;
   skills: { name: string; primary?: boolean }[];
 }
 
@@ -64,7 +63,6 @@ const Skills: React.FC = () => {
       accentGradient: 'from-blue-500 to-indigo-600',
       badgeClasses: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800',
       pillHoverClasses: 'hover:border-blue-400 dark:hover:border-blue-500',
-      featured: true,
       skills: [
         { name: 'Playwright', primary: true },
         { name: 'Playwright Test', primary: true },
@@ -83,7 +81,6 @@ const Skills: React.FC = () => {
       accentGradient: 'from-violet-500 to-purple-600',
       badgeClasses: 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 border-purple-200 dark:border-purple-800',
       pillHoverClasses: 'hover:border-purple-400 dark:hover:border-purple-500',
-      featured: true,
       skills: [
         { name: 'GitHub Copilot', primary: true },
         { name: 'Sauce Labs Failure Analysis', primary: true },
@@ -239,9 +236,7 @@ const Skills: React.FC = () => {
           {visibleCategories.map((category) => (
             <div
               key={category.id}
-              className={`bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700/80 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col ${
-                activeFilter === 'All' && category.featured ? 'lg:col-span-1' : ''
-              }`}
+              className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700/80 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col"
             >
               {/* Gradient Top Strip */}
               <div className={`h-1.5 w-full bg-gradient-to-r ${category.accentGradient}`} />
